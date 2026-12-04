@@ -442,7 +442,5 @@ h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.9rem);line-height:1.1;letter-spacing:-.
 }
 
 /* Zweite Visitenkarte neben dem Brief (app.js legt sie an): läuft nach den Ordnern wieder mit */
-.card-2{display:none}
-@media (min-width:960px) and (min-height:540px){
-  .page>.card.card-2{display:block;grid-column:2;grid-row:3;position:sticky;top:5.5rem;align-self:start;margin-top:3.5rem;opacity:0;visibility:hidden}
-}
+.page>.card.card-2{grid-column:2;grid-row:3;position:sticky;top:clamp(4.5rem,calc(100vh - 28.5rem),5.5rem);align-self:start;margin-top:3.5rem;opacity:0;visibility:hidden}
+@media (max-width:959px),(max-height:509px){.page>.card.card-2{display:none}}

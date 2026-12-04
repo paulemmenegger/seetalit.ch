@@ -236,7 +236,7 @@ if (typeof document !== 'undefined') (function () {
   function initCardFollow() {
     var card = $('.page > .card'), page = $('.page'), bar = $('header.bar');
     if (!card || !page || !window.matchMedia) return;
-    var mq = matchMedia('(min-width:960px) and (min-height:540px)');
+    var mq = matchMedia('(min-width:960px) and (min-height:510px)');
     var twin = card.cloneNode(true);
     twin.classList.add('card-2');
     twin.classList.remove('rv', 'is-in');
