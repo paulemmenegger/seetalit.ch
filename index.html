@@ -48,14 +48,17 @@
 <link rel="stylesheet" href="style.css">
 <script>
 /* Effekte nur mit JS und ohne «Bewegung reduzieren». Das Intro läuft einmal pro Besuch; ?nointro in der Adresse überspringt es.
-   Meldet sich app.js nicht innert 2.5 s oder wirft ein Skript einen Fehler, wird alles ohne Effekte gezeigt. */
+   Fehlt app.js oder wirft ein Skript einen Fehler, wird alles ohne Effekte gezeigt. Geprüft wird, sobald die Seite fertig gelesen ist
+   (app.js ist dann gelaufen, egal wie langsam das Netz ist), spätestens nach 8 s. */
 (function(d){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   d.classList.add('js');
   var seen=false,skip=/[?&]nointro\b/.test(location.search);
   try{seen=sessionStorage.getItem('seetal-boot')==='1'}catch(e){}
   if(!skip&&!seen)d.classList.add('boot-on');
-  setTimeout(function(){if(!window.seetalReady)d.classList.remove('js','boot-on')},2500);
+  var off=function(){if(!window.seetalReady)d.classList.remove('js','boot-on')};
+  document.addEventListener('DOMContentLoaded',off);
+  setTimeout(off,8000);
   window.addEventListener('error',function(e){if(e instanceof ErrorEvent)d.classList.remove('js','boot-on')});
 })(document.documentElement);
 </script>
