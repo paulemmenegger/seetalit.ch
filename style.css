@@ -440,3 +440,9 @@ h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.9rem);line-height:1.1;letter-spacing:-.
   .gf-on .gf *,.gf-on .gf *::before,.gf-on .gf *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
   .gf-on .gf-tilt{transform:none}
 }
+
+/* Zweite Visitenkarte neben dem Brief (app.js legt sie an): läuft nach den Ordnern wieder mit */
+.card-2{display:none}
+@media (min-width:960px) and (min-height:540px){
+  .page>.card.card-2{display:block;grid-column:2;grid-row:3;position:sticky;top:5.5rem;align-self:start;margin-top:3.5rem;opacity:0;visibility:hidden}
+}

@@ -229,6 +229,37 @@ if (typeof document !== 'undefined') (function () {
     f.then(go, go);
   }
 
+  /* ---------- Visitenkarte begleitet weiter ----------
+     Die Ordner brauchen am Computer die ganze Breite, darum bleibt die Karte oben stehen und läuft mit dem Seitenanfang weg.
+     Neben dem Brief liegt eine zweite, gleiche Karte, die dort wieder mitläuft (CSS sticky). Sie blendet erst ein,
+     wenn die erste ganz unter der Kopfzeile verschwunden ist. Für Screenreader und Tastatur zählt nur die erste. */
+  function initCardFollow() {
+    var card = $('.page > .card'), page = $('.page'), bar = $('header.bar');
+    if (!card || !page || !window.matchMedia) return;
+    var mq = matchMedia('(min-width:960px) and (min-height:540px)');
+    var twin = card.cloneNode(true);
+    twin.classList.add('card-2');
+    twin.classList.remove('rv', 'is-in');
+    twin.setAttribute('aria-hidden', 'true');
+    twin.removeAttribute('aria-label');
+    $$('a, button', twin).forEach(function (el) { el.tabIndex = -1; });
+    $$('img', twin).forEach(function (el) { el.alt = ''; });
+    page.appendChild(twin);
+    var raf = 0;
+    function update() {
+      raf = 0;
+      if (!mq.matches) return;
+      var edge = bar ? bar.getBoundingClientRect().bottom : 0;
+      var o = Math.max(0, Math.min(1, (edge - card.getBoundingClientRect().bottom) / 80));
+      twin.style.opacity = o;
+      twin.style.visibility = o > 0 ? 'visible' : 'hidden';
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(update); }
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    update();
+  }
+
   /* ---------- Wobei ich dir helfe: drei Glas-Ordner ----------
      Nachbau von «Glass Folder Cards» (21st.dev) ohne React. Hinten ein ruhiger Farbverlauf, davor die Karten,
      vorne eine Milchglas-Klappe. Antippen öffnet den Ordner, eine Karte antippen zeigt sie gross. */
@@ -377,6 +408,7 @@ if (typeof document !== 'undefined') (function () {
     }
   }
   initFolders();
+  initCardFollow();
   whenReady(function () { if (motion) startReveal(); });
   if (!motion) ready();
   else if (root.classList.contains('boot-on')) runBoot();
