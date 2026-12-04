@@ -47,13 +47,36 @@
 <link rel="preload" href="fonts/caveat-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
-/* Effekte nur mit JS und ohne «Bewegung reduzieren». Meldet sich app.js nicht innert 1.5 s oder wirft ein Skript einen Fehler, wird alles ohne Effekte gezeigt. */
-(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js');setTimeout(function(){if(!window.seetalReady)d.classList.remove('js')},1500);window.addEventListener('error',function(e){if(e instanceof ErrorEvent)d.classList.remove('js')})})(document.documentElement);
+/* Effekte nur mit JS und ohne «Bewegung reduzieren». Das Intro läuft einmal pro Besuch; ?nointro in der Adresse überspringt es.
+   Meldet sich app.js nicht innert 2.5 s oder wirft ein Skript einen Fehler, wird alles ohne Effekte gezeigt. */
+(function(d){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  d.classList.add('js');
+  var seen=false,skip=/[?&]nointro\b/.test(location.search);
+  try{seen=sessionStorage.getItem('seetal-boot')==='1'}catch(e){}
+  if(!skip&&!seen)d.classList.add('boot-on');
+  setTimeout(function(){if(!window.seetalReady)d.classList.remove('js','boot-on')},2500);
+  window.addEventListener('error',function(e){if(e instanceof ErrorEvent)d.classList.remove('js','boot-on')});
+})(document.documentElement);
 </script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Intro: Logo knallt rein, Zoom ins grüne IT-Kästchen, Vorhang öffnet sich. Nur Dekoration, daher für Screenreader versteckt. -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-fill" id="boot-fill"></div>
+  <div class="boot-stage" id="boot-stage">
+    <div class="boot-logo" id="boot-logo"><span class="boot-word"><span>S</span><span>e</span><span>e</span><span>t</span><span>a</span><span>l</span></span><span class="boot-it" id="boot-it"><span>IT</span></span></div>
+  </div>
+  <span class="boot-ring" id="boot-ring"></span>
+  <span class="boot-ring boot-ring-2" id="boot-ring2"></span>
+  <div class="boot-bits" id="boot-bits"></div>
+  <div class="boot-bars" id="boot-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<button class="boot-skip" id="boot-skip" type="button">Intro überspringen</button>
+
 
 <header class="bar">
   <div class="wrap bar-in">
@@ -68,7 +91,7 @@
 
     <div class="intro" id="inhalt" tabindex="-1">
       <p class="greet"><span class="ink">Hallo!</span></p>
-      <h1>Ich bin Paul und helfe dir <span class="mark">zu Hause<svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8 C 30 3, 52 11, 82 6 S 132 3, 154 7 S 186 9, 197 4" pathLength="1"/></svg></span> mit Technik und KI.</h1>
+      <h1>Ich bin Paul und helfe dir mit Technik und KI.</h1>
       <p class="lead">Du zeigst mir, was nicht klappt, und ich erkläre es dir in Ruhe und ohne Fachchinesisch.</p>
     </div>
 
@@ -88,43 +111,80 @@
       </div>
     </aside>
 
-    <div class="letter">
-
-      <section class="block" id="angebot" aria-labelledby="h-angebot">
+      <section class="block folders-block" id="angebot" aria-labelledby="h-angebot">
         <h2 id="h-angebot" class="rv">Wobei ich dir helfe</h2>
-        <div class="two">
-          <div class="rv">
-            <h3>Technik</h3>
-            <ul>
-              <li>Handy, Tablet, Laptop und TV einrichten</li>
-              <li>Router, WLAN, Drucker und E&#8209;Mail zum Laufen bringen</li>
-              <li>WhatsApp und Videoanrufe mit der Familie einrichten</li>
-              <li>Fotos und Daten sichern oder aufs neue Handy übertragen</li>
-              <li>Langsames Handy oder vollen Speicher aufräumen</li>
-              <li>Licht, Musik, Staubsauger und Vorhänge per Handy steuern</li>
-            </ul>
+        <!-- Drei Glas-Ordner. Ohne JavaScript stehen die Karten als einfache Liste da. -->
+        <div class="folders rv" data-folders>
+          <div class="gf" data-tone="light" data-art="0" data-n="6">
+            <div class="gf-stage"><div class="gf-tilt">
+              <div class="gf-shadow" aria-hidden="true"></div>
+              <div class="gf-back" aria-hidden="true" style="clip-path:path('M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z')"><div class="gf-back-sheen"></div></div>
+              <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true" focusable="false"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+              <div class="gf-front" style="clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z')">
+                <div class="gf-tint" aria-hidden="true"></div><div class="gf-spec" aria-hidden="true"></div>
+                <svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true" focusable="false"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z"/></svg>
+                <button type="button" class="gf-hit" aria-expanded="false" aria-controls="gf-0-files" aria-label="Ordner Technik öffnen, 6 Karten"></button>
+                <div class="gf-label"><h3 class="gf-title" id="gf-0-t">Technik</h3></div>
+                <span class="gf-pill" aria-hidden="true"><span class="o">Öffnen</span><span class="c">Schliessen</span></span>
+              </div>
+              <ul class="gf-files" id="gf-0-files" role="list" aria-labelledby="gf-0-t">
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:0"><span class="gf-name">Geräte einrichten</span><span class="gf-text">Ich richte dein neues Handy, Tablet, Laptop oder deinen Fernseher so ein, dass alles läuft und du weisst, wo du was findest.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:1"><span class="gf-name">WLAN, Drucker, E&#8209;Mail</span><span class="gf-text">Wenn das Internet hängt, der Drucker streikt oder keine Mails mehr ankommen, suchen wir den Fehler zusammen und beheben ihn.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:2"><span class="gf-name">WhatsApp und Videoanrufe</span><span class="gf-text">Ich richte WhatsApp und Videoanrufe ein, und wir üben, bis du deine Familie selbst anrufen kannst.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:3"><span class="gf-name">Fotos sichern</span><span class="gf-text">Wir sichern deine Fotos und Daten, damit nichts verloren geht, und ziehen alles auf dein neues Handy um.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:4"><span class="gf-name">Handy aufräumen</span><span class="gf-text">Ist dein Handy langsam oder der Speicher voll, räumen wir auf, ohne dass Wichtiges verschwindet.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:5"><span class="gf-name">Licht und Musik per Handy</span><span class="gf-text">Licht, Musik, Staubsauger oder Vorhänge steuerst du danach mit dem Handy, und ich zeige dir, wie es geht.</span></button></li>
+              </ul>
+            </div></div>
           </div>
-          <div class="rv">
-            <h3>Künstliche Intelligenz</h3>
-            <ul>
-              <li>Webseiten und Apps mit KI bauen lernen</li>
-              <li>Eigene KI&#8209;Assistenten einrichten</li>
-              <li>Tägliche Aufgaben automatisieren</li>
-              <li>Brief fotografieren, die KI erklärt dir, was zu tun ist</li>
-              <li>Mit dem Handy reden statt tippen, die KI schreibt für dich</li>
-              <li>ChatGPT, Claude oder Gemini einrichten und erste Aufgaben lösen</li>
-            </ul>
+          <div class="gf" data-tone="light" data-art="1" data-n="6">
+            <div class="gf-stage"><div class="gf-tilt">
+              <div class="gf-shadow" aria-hidden="true"></div>
+              <div class="gf-back" aria-hidden="true" style="clip-path:path('M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z')"><div class="gf-back-sheen"></div></div>
+              <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true" focusable="false"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+              <div class="gf-front" style="clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z')">
+                <div class="gf-tint" aria-hidden="true"></div><div class="gf-spec" aria-hidden="true"></div>
+                <svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true" focusable="false"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z"/></svg>
+                <button type="button" class="gf-hit" aria-expanded="false" aria-controls="gf-1-files" aria-label="Ordner KI öffnen, 6 Karten"></button>
+                <div class="gf-label"><h3 class="gf-title" id="gf-1-t">KI</h3></div>
+                <span class="gf-pill" aria-hidden="true"><span class="o">Öffnen</span><span class="c">Schliessen</span></span>
+              </div>
+              <ul class="gf-files" id="gf-1-files" role="list" aria-labelledby="gf-1-t">
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:0"><span class="gf-name">Webseiten und Apps bauen</span><span class="gf-text">Du lernst, wie du mit KI eine eigene kleine Webseite oder App baust, auch ohne Programmierkenntnisse.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:1"><span class="gf-name">Eigener KI&#8209;Assistent</span><span class="gf-text">Wir richten dir einen KI&#8209;Assistenten ein, der deine Fragen beantwortet und bei wiederkehrenden Aufgaben hilft.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:2"><span class="gf-name">Aufgaben automatisieren</span><span class="gf-text">Wiederkehrende Arbeiten wie Erinnerungen oder Listen erledigt die KI für dich, so sparst du jeden Tag Zeit.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:3"><span class="gf-name">Brief erklären lassen</span><span class="gf-text">Du fotografierst einen Brief, und die KI erklärt dir in einfachen Worten, was drinsteht und was zu tun ist.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:4"><span class="gf-name">Reden statt tippen</span><span class="gf-text">Du sprichst ins Handy, und die KI schreibt daraus eine Nachricht oder Notiz.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:5"><span class="gf-name">ChatGPT, Claude, Gemini</span><span class="gf-text">Wir richten einen KI&#8209;Chat ein und lösen zusammen die ersten Aufgaben, bis du dich sicher fühlst.</span></button></li>
+              </ul>
+            </div></div>
           </div>
-          <div class="rv full">
-            <h3>Sicher im Internet</h3>
-            <ul>
-              <li>Betrugsmails, falsche SMS und Anrufe erkennen</li>
-              <li>E&#8209;Banking, TWINT und SBB&#8209;App einrichten</li>
-            </ul>
+          <div class="gf" data-tone="dark" data-art="2" data-n="2">
+            <div class="gf-stage"><div class="gf-tilt">
+              <div class="gf-shadow" aria-hidden="true"></div>
+              <div class="gf-back" aria-hidden="true" style="clip-path:path('M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z')"><div class="gf-back-sheen"></div></div>
+              <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true" focusable="false"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+              <div class="gf-front" style="clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z')">
+                <div class="gf-tint" aria-hidden="true"></div><div class="gf-spec" aria-hidden="true"></div>
+                <svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true" focusable="false"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z"/></svg>
+                <button type="button" class="gf-hit" aria-expanded="false" aria-controls="gf-2-files" aria-label="Ordner Sicher im Internet öffnen, 2 Karten"></button>
+                <div class="gf-label"><h3 class="gf-title" id="gf-2-t">Sicher im Internet</h3></div>
+                <span class="gf-pill" aria-hidden="true"><span class="o">Öffnen</span><span class="c">Schliessen</span></span>
+              </div>
+              <ul class="gf-files" id="gf-2-files" role="list" aria-labelledby="gf-2-t">
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:0"><span class="gf-name">Betrug erkennen</span><span class="gf-text">Du lernst, falsche Mails, SMS und Anrufe zu erkennen, bevor du auf etwas klickst oder etwas verrätst.</span></button></li>
+                <li class="gf-slot"><button type="button" class="gf-sheet" style="--gf-i:1"><span class="gf-name">E&#8209;Banking, TWINT, SBB&#8209;App</span><span class="gf-text">Wir richten E&#8209;Banking, TWINT und die SBB&#8209;App ein, und du machst die ersten Schritte selbst, während ich daneben sitze.</span></button></li>
+              </ul>
+            </div></div>
           </div>
         </div>
+        <p class="gf-hint rv">Tippe auf einen Ordner. Tippe dann auf eine Karte, um sie ganz zu lesen.</p>
         <p class="more rv">Etwas anderes? <a href="tel:+41775303022" aria-label="Frag einfach, 077 530 30 22 anrufen">Frag einfach.</a></p>
       </section>
+
+    <div class="letter">
+
+
 
       <section class="note" aria-labelledby="h-note">
         <p id="h-note" class="hand"><span class="ink">Passwörter tippst du selbst ein.</span></p>
@@ -244,6 +304,15 @@
   </div>
   <p class="wrap copy">© 2026 SeetalIT, Baldegg</p>
 </footer>
+
+<dialog class="gf-dialog" id="gf-dialog" aria-labelledby="gf-d-name">
+  <div class="gf-d-card">
+    <p class="gf-d-folder" id="gf-d-folder"></p>
+    <h3 class="gf-d-name" id="gf-d-name"></h3>
+    <p class="gf-d-text" id="gf-d-text"></p>
+    <button type="button" class="btn btn-fill gf-d-close" id="gf-d-close">Schliessen</button>
+  </div>
+</dialog>
 
 <nav class="dock" aria-label="Schnellkontakt">
   <a class="btn btn-fill" href="tel:+41775303022">Anrufen</a>
